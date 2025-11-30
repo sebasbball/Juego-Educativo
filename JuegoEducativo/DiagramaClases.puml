@@ -1,0 +1,66 @@
+@startuml DiagramaClasesJuegoEducativo
+
+' Configuración
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+' Clase MainApp
+class MainApp {
+  + start(Stage) : void
+  + {static} main(String[]) : void
+}
+
+' Clase ControladorUI
+class ControladorUI {
+  + mostrarMenuPrincipal(Stage) : void
+  + mostrarJuego(Juego) : void
+  + mostrarResultado(Juego) : void
+}
+
+' Clase Juego
+class Juego {
+  - jugador : Jugador
+  - preguntaActual : Pregunta
+  - puntuacion : int
+  - vidas : int
+  + Juego(Jugador)
+  + iniciarRonda() : void
+  + responder(Respuesta) : boolean
+  + juegoTerminado() : boolean
+  + getPuntuacion() : int
+  + getVidas() : int
+}
+
+' Clase Jugador
+class Jugador {
+  - nombre : String
+  + Jugador(String)
+  + getNombre() : String
+}
+
+' Clase Pregunta
+class Pregunta {
+  - enunciado : String
+  - opciones : List<Respuesta>
+  + Pregunta()
+  + getEnunciado() : String
+  + getOpciones() : List<Respuesta>
+}
+
+' Clase Respuesta
+class Respuesta {
+  - valor : int
+  - correcta : boolean
+  + Respuesta(int, boolean)
+  + getValor() : int
+  + esCorrecta() : boolean
+}
+
+' Relaciones
+MainApp ..> ControladorUI : usa
+ControladorUI ..> Juego : usa
+Juego --> Jugador : tiene
+Juego --> Pregunta : tiene
+Pregunta "1" *-- "*" Respuesta : contiene
+
+@enduml
